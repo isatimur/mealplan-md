@@ -1,0 +1,111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "Flat 4B budget week",
+  "weekStart": "2026-09-14",
+  "household": 2,
+  "lang": "en-US",
+  "theme": "grid",
+  "paper": "letter",
+  "list": "phone",
+  "system": "us",
+  "pantry": ["olive oil", "salt", "black pepper", "chili powder", "soy sauce"],
+  "notes": "Two big pots on Sunday feed five lunches. Buy store-brand rice and beans.",
+  "prepAhead": [
+    { "task": "Cook the chickpea curry", "day": -1, "minutes": 40, "for": ["curry"] },
+    { "task": "Cook a big pot of rice and cool it fast", "day": -1, "minutes": 25, "for": ["curry"] },
+    { "task": "Roast the tray of vegetables", "day": -1, "minutes": 10, "handsOff": true, "for": ["roast-veg"] },
+    { "task": "Soak the overnight oats for the week", "day": -1, "minutes": 10, "for": ["oats"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        { "id": "oats", "slot": "breakfast", "recipe": "Overnight oats", "time": 5, "tags": ["vegetarian"], "ingredients": [
+          { "item": "rolled oats", "qty": 2, "unit": "cups", "aisle": "dry-goods" },
+          { "item": "milk", "qty": 2, "unit": "cups", "aisle": "dairy-eggs" },
+          { "item": "bananas", "qty": 3, "aisle": "produce" } ] },
+        { "id": "curry", "slot": "lunch", "recipe": "Chickpea curry and rice", "servings": 8, "time": 40, "tags": ["vegan"], "prep": "Cooked on Sunday for the week: this pot is Tuesday's lunch too.", "ingredients": [
+          { "item": "chickpeas", "qty": 3, "unit": "cans", "aisle": "tins-jars" },
+          { "item": "crushed tomatoes", "qty": 1, "unit": "can", "aisle": "tins-jars" },
+          { "item": "coconut milk", "qty": 1, "unit": "can", "aisle": "tins-jars" },
+          { "item": "yellow onions", "qty": 2, "aisle": "produce" },
+          { "item": "long-grain rice", "qty": 2, "unit": "cups", "aisle": "dry-goods" },
+          { "item": "curry powder", "qty": 3, "unit": "tbsp", "aisle": "spices-oils" } ] },
+        { "slot": "dinner", "recipe": "Egg fried rice", "time": 20, "tags": ["vegetarian"], "ingredients": [
+          { "item": "eggs", "qty": 4, "aisle": "dairy-eggs" },
+          { "item": "frozen peas and carrots", "qty": 1, "unit": "lb", "aisle": "frozen" },
+          { "item": "green onions", "qty": 1, "unit": "bunch", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Overnight oats", "time": 5, "tags": ["vegetarian"] },
+        { "slot": "lunch", "recipe": "Chickpea curry, lunch box", "leftoverOf": "curry", "time": 5, "tags": ["vegan"] },
+        { "id": "quesa", "slot": "dinner", "recipe": "Black bean quesadillas", "time": 20, "tags": ["vegetarian"], "ingredients": [
+          { "item": "flour tortillas", "qty": 6, "aisle": "bakery" },
+          { "item": "black beans", "qty": 2, "unit": "cans", "aisle": "tins-jars" },
+          { "item": "shredded cheese", "qty": 8, "unit": "oz", "aisle": "dairy-eggs" },
+          { "item": "salsa", "qty": 1, "unit": "jar", "aisle": "tins-jars" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Overnight oats", "time": 5, "tags": ["vegetarian"] },
+        { "slot": "lunch", "recipe": "Roasted veg and hummus wrap", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "flour tortillas", "qty": 4, "aisle": "bakery" },
+          { "item": "hummus", "qty": 10, "unit": "oz", "aisle": "dairy-eggs" } ] },
+        { "slot": "dinner", "recipe": "Pasta with garlic and broccoli", "time": 25, "tags": ["vegan"], "ingredients": [
+          { "item": "spaghetti", "qty": 1, "unit": "lb", "aisle": "dry-goods" },
+          { "item": "broccoli", "qty": 2, "unit": "heads", "aisle": "produce" },
+          { "item": "garlic", "qty": 6, "unit": "cloves", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Overnight oats", "time": 5, "tags": ["vegetarian"] },
+        { "id": "roast-veg", "slot": "lunch", "recipe": "Roast veg and rice bowls", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "sweet potatoes", "qty": 2, "unit": "lb", "aisle": "produce" },
+          { "item": "red onions", "qty": 2, "aisle": "produce" },
+          { "item": "long-grain rice", "qty": 1.5, "unit": "cups", "aisle": "dry-goods" } ] },
+        { "slot": "dinner", "recipe": "Tuna melts", "time": 15, "ingredients": [
+          { "item": "canned tuna", "qty": 2, "unit": "cans", "aisle": "tins-jars" },
+          { "item": "sandwich bread", "qty": 8, "unit": "slices", "aisle": "bakery" },
+          { "item": "shredded cheese", "qty": 4, "unit": "oz", "aisle": "dairy-eggs" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Scrambled eggs and toast", "time": 10, "tags": ["vegetarian"], "ingredients": [
+          { "item": "eggs", "qty": 4, "aisle": "dairy-eggs" },
+          { "item": "sandwich bread", "qty": 4, "unit": "slices", "aisle": "bakery" } ] },
+        { "slot": "lunch", "recipe": "Quesadilla leftovers", "leftoverOf": "quesa", "time": 5, "tags": ["vegetarian"] },
+        { "slot": "dinner", "recipe": "Sheet-pan sausage and peppers", "time": 35, "ingredients": [
+          { "item": "chicken sausages", "qty": 1, "unit": "lb", "aisle": "meat-fish" },
+          { "item": "bell peppers", "qty": 3, "aisle": "produce" },
+          { "item": "red onions", "qty": 1, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Pancakes", "time": 20, "tags": ["vegetarian"], "ingredients": [
+          { "item": "pancake mix", "qty": 2, "unit": "cups", "aisle": "dry-goods" },
+          { "item": "milk", "qty": 1, "unit": "cups", "aisle": "dairy-eggs" },
+          { "item": "eggs", "qty": 2, "aisle": "dairy-eggs" } ] },
+        { "id": "chili", "slot": "dinner", "recipe": "Friends over: big pot of chili", "servings": 6, "time": 60, "tags": ["vegetarian"], "ingredients": [
+          { "item": "kidney beans", "qty": 3, "unit": "cans", "aisle": "tins-jars" },
+          { "item": "crushed tomatoes", "qty": 2, "unit": "cans", "aisle": "tins-jars" },
+          { "item": "bell peppers", "qty": 2, "aisle": "produce" },
+          { "item": "yellow onions", "qty": 2, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Overnight oats", "time": 5, "tags": ["vegetarian"] },
+        { "slot": "lunch", "recipe": "Fridge-clearing frittata", "time": 25, "tags": ["vegetarian"], "ingredients": [
+          { "item": "eggs", "qty": 6, "aisle": "dairy-eggs" },
+          { "item": "shredded cheese", "qty": 4, "unit": "oz", "aisle": "dairy-eggs" } ] },
+        { "slot": "dinner", "recipe": "Baked potatoes with chili", "leftoverOf": "chili", "time": 70, "tags": ["vegetarian"], "ingredients": [
+          { "item": "russet potatoes", "qty": 2, "unit": "lb", "aisle": "produce" } ] }
+      ]
+    }
+  ]
+}

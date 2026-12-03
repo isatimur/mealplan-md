@@ -1,0 +1,109 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "أسبوع الإفطار والسحور",
+  "weekStart": "2027-02-10",
+  "household": 5,
+  "lang": "ar",
+  "theme": "family",
+  "paper": "a4",
+  "list": "phone",
+  "pantry": ["ملح", "زيت زيتون", "كمون", "عسل"],
+  "notes": "نبدأ كل إفطار بالتمر والماء. نطبخ الكبسة والدجاج بكمية مضاعفة.",
+  "prepAhead": [
+    { "task": "اسلق العدس وبرّده للشوربة", "day": -1, "minutes": 30, "for": ["lentil"] },
+    { "task": "انقع الأرز ساعة قبل الكبسة", "day": 3, "minutes": 60, "handsOff": true, "for": ["kabsa"] },
+    { "task": "تبّل الدجاج واتركه في الثلاجة", "day": 0, "minutes": 15, "for": ["chicken"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        { "id": "lentil", "slot": "iftar", "recipe": "شوربة عدس مع فتوش", "time": 40, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "عدس أصفر", "qty": 500, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "بصل", "qty": 2, "aisle": "produce" },
+          { "item": "جزر", "qty": 2, "aisle": "produce" },
+          { "item": "ليمون", "qty": 3, "aisle": "produce" },
+          { "item": "خيار", "qty": 2, "aisle": "produce" },
+          { "item": "طماطم", "qty": 4, "aisle": "produce" },
+          { "item": "خبز عربي", "qty": 4, "aisle": "bakery" } ],
+          "method": ["اسلق العدس مع البصل والجزر حتى ينضج.", "اهرسه واضف الكمون والملح.", "قدّمه مع الفتوش وعصير الليمون."] },
+        { "slot": "suhoor", "recipe": "فول مدمس مع خبز", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "فول مدمس", "qty": 2, "unit": "علبة", "aisle": "tins-jars" },
+          { "item": "خبز عربي", "qty": 4, "aisle": "bakery" },
+          { "item": "طماطم", "qty": 2, "aisle": "produce" },
+          { "item": "ليمون", "qty": 1, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "id": "chicken", "slot": "iftar", "recipe": "دجاج مشوي مع أرز", "servings": 10, "time": 60, "tags": ["حلال"], "prep": "اطبخ كمية مضاعفة: بقايا الدجاج لإفطار الغد.", "ingredients": [
+          { "item": "دجاج", "qty": 1.5, "unit": "كيلو", "aisle": "meat-fish" },
+          { "item": "أرز بسمتي", "qty": 500, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "بصل", "qty": 1, "aisle": "produce" },
+          { "item": "ثوم", "qty": 1, "unit": "رأس", "aisle": "produce" } ] },
+        { "slot": "suhoor", "recipe": "شوفان بالحليب والتمر", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "شوفان", "qty": 200, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "حليب", "qty": 1, "unit": "لتر", "aisle": "dairy-eggs" },
+          { "item": "تمر", "qty": 200, "unit": "غرام", "aisle": "dry-goods" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "iftar", "recipe": "دجاج الأمس مع سلطة", "leftoverOf": "chicken", "time": 15, "tags": ["حلال"], "ingredients": [
+          { "item": "خيار", "qty": 2, "aisle": "produce" },
+          { "item": "طماطم", "qty": 3, "aisle": "produce" },
+          { "item": "ليمون", "qty": 1, "aisle": "produce" } ] },
+        { "slot": "suhoor", "recipe": "بيض وجبنة بيضاء", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "بيض", "qty": 10, "aisle": "dairy-eggs" },
+          { "item": "جبنة بيضاء", "qty": 250, "unit": "غرام", "aisle": "dairy-eggs" },
+          { "item": "خبز عربي", "qty": 4, "aisle": "bakery" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "id": "kabsa", "slot": "iftar", "recipe": "كبسة لحم", "servings": 10, "time": 90, "tags": ["حلال"], "prep": "اطبخ كمية مضاعفة لإفطار الغد.", "ingredients": [
+          { "item": "لحم غنم", "qty": 1, "unit": "كيلو", "aisle": "meat-fish" },
+          { "item": "أرز بسمتي", "qty": 500, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "بصل", "qty": 2, "aisle": "produce" },
+          { "item": "طماطم", "qty": 3, "aisle": "produce" },
+          { "item": "بهارات كبسة", "qty": 3, "unit": "ملعقة كبيرة", "aisle": "spices-oils" } ] },
+        { "slot": "suhoor", "recipe": "زبادي بالفواكه", "time": 5, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "زبادي", "qty": 1, "unit": "كيلو", "aisle": "dairy-eggs" },
+          { "item": "موز", "qty": 5, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "iftar", "recipe": "كبسة الأمس", "leftoverOf": "kabsa", "time": 15, "tags": ["حلال"] },
+        { "slot": "suhoor", "recipe": "شوفان بالحليب والتمر", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "شوفان", "qty": 200, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "حليب", "qty": 1, "unit": "لتر", "aisle": "dairy-eggs" },
+          { "item": "تمر", "qty": 200, "unit": "غرام", "aisle": "dry-goods" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "iftar", "recipe": "سمك مشوي مع خضار", "time": 45, "tags": ["حلال"], "ingredients": [
+          { "item": "سمك", "qty": 1.2, "unit": "كيلو", "aisle": "meat-fish" },
+          { "item": "بطاطس", "qty": 800, "unit": "غرام", "aisle": "produce" },
+          { "item": "كوسا", "qty": 4, "aisle": "produce" },
+          { "item": "ليمون", "qty": 2, "aisle": "produce" } ] },
+        { "slot": "suhoor", "recipe": "فول مدمس مع خبز", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "فول مدمس", "qty": 2, "unit": "علبة", "aisle": "tins-jars" },
+          { "item": "خبز عربي", "qty": 4, "aisle": "bakery" } ] }
+      ]
+    },
+    {
+      "note": "ليلة الجمعة",
+      "meals": [
+        { "slot": "iftar", "recipe": "مجدرة مع سلطة خضراء", "time": 45, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "عدس بني", "qty": 400, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "أرز", "qty": 200, "unit": "غرام", "aisle": "dry-goods" },
+          { "item": "بصل", "qty": 4, "aisle": "produce" },
+          { "item": "خيار", "qty": 2, "aisle": "produce" } ] },
+        { "slot": "suhoor", "recipe": "بيض وجبنة بيضاء", "time": 10, "tags": ["حلال", "نباتي"], "ingredients": [
+          { "item": "بيض", "qty": 10, "aisle": "dairy-eggs" },
+          { "item": "جبنة بيضاء", "qty": 250, "unit": "غرام", "aisle": "dairy-eggs" } ] }
+      ]
+    }
+  ]
+}

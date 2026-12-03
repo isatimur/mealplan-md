@@ -1,0 +1,171 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "Spring week at home",
+  "weekStart": "2026-03-02",
+  "household": 4,
+  "lang": "en",
+  "theme": "farmhouse",
+  "paper": "a4",
+  "list": "a5",
+  "pantry": ["olive oil", "salt", "black pepper", "ground cumin", "ground turmeric", "honey", "fajita spice mix"],
+  "notes": "Cook the dal, the soup and the chilli in double batches. Freeze one tub of chilli.",
+  "prepAhead": [
+    { "task": "Wash and chop the week's onions, carrots and peppers", "day": -1, "minutes": 25, "for": ["dal", "soup", "chilli"] },
+    { "task": "Cook the tomato soup, double batch", "day": 1, "minutes": 35, "for": ["soup"] },
+    { "task": "Mix the pizza dough and let it rise", "day": 4, "minutes": 15, "for": ["pizza"] },
+    { "task": "Dough rises in a warm spot", "day": 4, "minutes": 90, "handsOff": true, "for": ["pizza"] },
+    { "task": "Simmer the chilli", "day": 5, "minutes": 45, "handsOff": true, "for": ["chilli"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        {
+          "slot": "breakfast", "recipe": "Apple porridge", "time": 10, "tags": ["vegetarian"],
+          "ingredients": [
+            { "item": "rolled oats", "qty": 200, "unit": "g", "aisle": "dry-goods" },
+            { "item": "milk", "qty": 800, "unit": "ml", "aisle": "dairy-eggs" },
+            { "item": "apples", "qty": 2, "aisle": "produce" },
+            { "item": "ground cinnamon", "qty": 1, "unit": "tsp", "aisle": "spices-oils" }
+          ],
+          "method": ["Simmer the oats in the milk for 5 minutes, stirring.", "Grate the apples into the pan and add the cinnamon.", "Serve with a spoon of honey."]
+        },
+        {
+          "slot": "lunch", "recipe": "Cheese and tomato toasties", "time": 15, "tags": ["vegetarian"],
+          "ingredients": [
+            { "item": "wholemeal bread", "qty": 8, "unit": "slices", "aisle": "bakery" },
+            { "item": "cheddar", "qty": 200, "unit": "g", "aisle": "dairy-eggs" },
+            { "item": "tomatoes", "qty": 3, "aisle": "produce" }
+          ]
+        },
+        {
+          "id": "dal", "slot": "dinner", "recipe": "Red lentil dal with rice", "servings": 8, "time": 35, "tags": ["vegan"],
+          "prep": "Cook double. Tomorrow's lunch is the extra.",
+          "ingredients": [
+            { "item": "red lentils", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+            { "item": "onions", "qty": 2, "aisle": "produce", "note": "chopped" },
+            { "item": "garlic", "qty": 4, "unit": "cloves", "aisle": "produce" },
+            { "item": "tinned tomatoes", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+            { "item": "coconut milk", "qty": 1, "unit": "tin", "aisle": "tins-jars" },
+            { "item": "basmati rice", "qty": 300, "unit": "g", "aisle": "dry-goods" },
+            { "item": "baby spinach", "qty": 200, "unit": "g", "aisle": "produce" },
+            { "item": "ground cumin", "qty": 2, "unit": "tsp", "aisle": "spices-oils" },
+            { "item": "ground turmeric", "qty": 2, "unit": "tsp", "aisle": "spices-oils" }
+          ],
+          "method": ["Soften the onions and garlic in oil with the spices.", "Add the lentils, tomatoes, coconut milk and 600 ml of water. Simmer for 20 minutes.", "Stir in the spinach. Cook the rice and serve."]
+        }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Yoghurt, banana and honey", "time": 5, "tags": ["vegetarian"], "ingredients": [
+          { "item": "Greek yoghurt", "qty": 500, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "bananas", "qty": 4, "aisle": "produce" },
+          { "item": "honey", "qty": 4, "unit": "tbsp", "aisle": "spices-oils" } ] },
+        { "slot": "lunch", "recipe": "Dal, reheated", "leftoverOf": "dal", "time": 5, "tags": ["vegan"] },
+        { "slot": "dinner", "recipe": "Sausage and vegetable tray bake", "time": 45, "ingredients": [
+          { "item": "pork sausages", "qty": 8, "aisle": "meat-fish" },
+          { "item": "potatoes", "qty": 1, "unit": "kg", "aisle": "produce" },
+          { "item": "carrots", "qty": 500, "unit": "g", "aisle": "produce" },
+          { "item": "red onions", "qty": 2, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Apple porridge", "time": 10, "tags": ["vegetarian"], "ingredients": [
+          { "item": "rolled oats", "qty": 200, "unit": "g", "aisle": "dry-goods" },
+          { "item": "milk", "qty": 800, "unit": "ml", "aisle": "dairy-eggs" },
+          { "item": "apples", "qty": 2, "aisle": "produce" },
+          { "item": "ground cinnamon", "qty": 1, "unit": "tsp", "aisle": "spices-oils" } ] },
+        { "id": "soup", "slot": "lunch", "recipe": "Tomato and carrot soup", "servings": 8, "time": 35, "tags": ["vegetarian"], "ingredients": [
+          { "item": "onions", "qty": 1, "aisle": "produce" },
+          { "item": "carrots", "qty": 300, "unit": "g", "aisle": "produce" },
+          { "item": "tinned tomatoes", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "vegetable stock cubes", "qty": 2, "aisle": "spices-oils" },
+          { "item": "single cream", "qty": 100, "unit": "ml", "aisle": "dairy-eggs" },
+          { "item": "crusty rolls", "qty": 4, "aisle": "bakery" } ] },
+        { "slot": "dinner", "recipe": "Baked cod, mash and peas", "time": 35, "ingredients": [
+          { "item": "cod fillets", "qty": 4, "aisle": "meat-fish" },
+          { "item": "potatoes", "qty": 1, "unit": "kg", "aisle": "produce" },
+          { "item": "frozen peas", "qty": 300, "unit": "g", "aisle": "frozen" },
+          { "item": "butter", "qty": 50, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "lemon", "qty": 1, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Eggs on toast", "time": 10, "tags": ["vegetarian"], "ingredients": [
+          { "item": "eggs", "qty": 8, "aisle": "dairy-eggs" },
+          { "item": "wholemeal bread", "qty": 8, "unit": "slices", "aisle": "bakery" } ] },
+        { "slot": "lunch", "recipe": "Soup, reheated", "leftoverOf": "soup", "time": 5, "tags": ["vegetarian"] },
+        { "slot": "dinner", "recipe": "Chicken fajitas", "time": 30, "ingredients": [
+          { "item": "chicken breast", "qty": 600, "unit": "g", "aisle": "meat-fish" },
+          { "item": "peppers", "qty": 3, "aisle": "produce" },
+          { "item": "red onions", "qty": 1, "aisle": "produce" },
+          { "item": "tortilla wraps", "qty": 8, "aisle": "bakery" },
+          { "item": "soured cream", "qty": 150, "unit": "ml", "aisle": "dairy-eggs" },
+          { "item": "lime", "qty": 1, "aisle": "produce" },
+          { "item": "fajita spice mix", "qty": 1, "unit": "sachet", "aisle": "spices-oils" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Apple porridge", "time": 10, "tags": ["vegetarian"], "ingredients": [
+          { "item": "rolled oats", "qty": 200, "unit": "g", "aisle": "dry-goods" },
+          { "item": "milk", "qty": 800, "unit": "ml", "aisle": "dairy-eggs" },
+          { "item": "apples", "qty": 2, "aisle": "produce" } ] },
+        { "slot": "lunch", "recipe": "Hummus and crunchy veg wraps", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "tortilla wraps", "qty": 4, "aisle": "bakery" },
+          { "item": "hummus", "qty": 200, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "cucumber", "qty": 1, "aisle": "produce" },
+          { "item": "carrots", "qty": 200, "unit": "g", "aisle": "produce" } ] },
+        { "id": "pizza", "slot": "dinner", "recipe": "Friday pizza night", "time": 25, "tags": ["vegetarian"], "ingredients": [
+          { "item": "strong bread flour", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "fast-action yeast", "qty": 1, "unit": "sachet", "aisle": "dry-goods" },
+          { "item": "tinned tomatoes", "qty": 1, "unit": "tin", "aisle": "tins-jars" },
+          { "item": "mozzarella", "qty": 250, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "fresh basil", "qty": 1, "unit": "bunch", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Blueberry pancakes", "time": 20, "tags": ["vegetarian"], "ingredients": [
+          { "item": "plain flour", "qty": 250, "unit": "g", "aisle": "dry-goods" },
+          { "item": "eggs", "qty": 3, "aisle": "dairy-eggs" },
+          { "item": "milk", "qty": 500, "unit": "ml", "aisle": "dairy-eggs" },
+          { "item": "blueberries", "qty": 200, "unit": "g", "aisle": "produce" } ] },
+        { "slot": "lunch", "recipe": "Pasta salad", "time": 20, "tags": ["vegetarian"], "ingredients": [
+          { "item": "pasta shapes", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+          { "item": "cherry tomatoes", "qty": 250, "unit": "g", "aisle": "produce" },
+          { "item": "sweetcorn", "qty": 1, "unit": "tin", "aisle": "tins-jars" },
+          { "item": "mayonnaise", "qty": 1, "unit": "jar", "aisle": "tins-jars" } ] },
+        { "id": "chilli", "slot": "dinner", "recipe": "Bean chilli with rice", "servings": 8, "time": 60, "tags": ["vegan"],
+          "prep": "Make it a day early if you can. It tastes better the next day.",
+          "ingredients": [
+          { "item": "kidney beans", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "black beans", "qty": 1, "unit": "tin", "aisle": "tins-jars" },
+          { "item": "tinned tomatoes", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "peppers", "qty": 2, "aisle": "produce" },
+          { "item": "onions", "qty": 2, "aisle": "produce" },
+          { "item": "basmati rice", "qty": 300, "unit": "g", "aisle": "dry-goods" },
+          { "item": "ground cumin", "qty": 2, "unit": "tsp", "aisle": "spices-oils" } ] }
+      ]
+    },
+    {
+      "note": "Roast day",
+      "meals": [
+        { "slot": "breakfast", "recipe": "Scrambled eggs on toast", "time": 10, "tags": ["vegetarian"], "ingredients": [
+          { "item": "eggs", "qty": 6, "aisle": "dairy-eggs" },
+          { "item": "butter", "qty": 20, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "wholemeal bread", "qty": 4, "unit": "slices", "aisle": "bakery" } ] },
+        { "slot": "lunch", "recipe": "Chilli jacket potatoes", "leftoverOf": "chilli", "time": 60, "tags": ["vegan"], "ingredients": [
+          { "item": "baking potatoes", "qty": 4, "aisle": "produce" } ] },
+        { "slot": "dinner", "recipe": "Sunday roast chicken", "time": 100, "ingredients": [
+          { "item": "whole chicken", "qty": 1.8, "unit": "kg", "aisle": "meat-fish" },
+          { "item": "potatoes", "qty": 1.2, "unit": "kg", "aisle": "produce" },
+          { "item": "carrots", "qty": 600, "unit": "g", "aisle": "produce" },
+          { "item": "broccoli", "qty": 1, "unit": "head", "aisle": "produce" },
+          { "item": "chicken stock cube", "qty": 1, "aisle": "spices-oils" } ] }
+      ]
+    }
+  ]
+}

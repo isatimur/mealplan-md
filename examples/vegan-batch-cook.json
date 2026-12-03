@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "Sunday cook, all week fed",
+  "weekStart": "2026-05-04",
+  "household": 3,
+  "lang": "en",
+  "theme": "chalkboard",
+  "paper": "a4",
+  "list": "a5",
+  "pantry": ["olive oil", "salt", "black pepper", "ground cumin", "smoked paprika", "soy sauce"],
+  "notes": "One big cook on Sunday. Soup and curry freeze well in single tubs.",
+  "prepAhead": [
+    { "task": "Cook quinoa and brown rice, cool, and box them", "day": -1, "minutes": 30, "for": ["bowls", "tacos"] },
+    { "task": "Roast two trays: sweet potato and chickpeas", "day": -1, "minutes": 15, "for": ["bowls"] },
+    { "task": "Roasting trays in the oven", "day": -1, "minutes": 45, "handsOff": true, "for": ["bowls"] },
+    { "task": "Simmer the red lentil soup", "day": -1, "minutes": 35, "for": ["soup"] },
+    { "task": "Make the coconut chickpea curry", "day": -1, "minutes": 40, "for": ["curry"] },
+    { "task": "Stir the chia puddings and chill them", "day": -1, "minutes": 10, "for": ["chia"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        { "id": "chia", "slot": "breakfast", "recipe": "Chia pudding with berries", "servings": 9, "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "chia seeds", "qty": 150, "unit": "g", "aisle": "dry-goods" },
+          { "item": "oat milk", "qty": 1.2, "unit": "l", "aisle": "drinks" },
+          { "item": "frozen berries", "qty": 450, "unit": "g", "aisle": "frozen" } ] },
+        { "id": "bowls", "slot": "lunch", "recipe": "Quinoa and roast veg bowls", "servings": 9, "time": 30, "tags": ["vegan", "gluten-free"], "ingredients": [
+          { "item": "quinoa", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+          { "item": "sweet potatoes", "qty": 1.2, "unit": "kg", "aisle": "produce" },
+          { "item": "chickpeas", "qty": 3, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "baby spinach", "qty": 300, "unit": "g", "aisle": "produce" },
+          { "item": "tahini", "qty": 1, "unit": "jar", "aisle": "tins-jars" } ] },
+        { "id": "soup", "slot": "dinner", "recipe": "Red lentil and tomato soup", "servings": 9, "time": 35, "tags": ["vegan", "gluten-free"], "ingredients": [
+          { "item": "red lentils", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "tinned tomatoes", "qty": 3, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "onions", "qty": 3, "aisle": "produce" },
+          { "item": "carrots", "qty": 600, "unit": "g", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Chia pudding, second tub", "leftoverOf": "chia", "time": 2, "tags": ["vegan"] },
+        { "slot": "lunch", "recipe": "Roast veg bowl, lunch box", "leftoverOf": "bowls", "time": 2, "tags": ["vegan", "gluten-free"] },
+        { "slot": "dinner", "recipe": "Lentil soup with toast", "leftoverOf": "soup", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "sourdough loaf", "qty": 1, "aisle": "bakery" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Peanut butter banana toast", "time": 5, "tags": ["vegan"], "ingredients": [
+          { "item": "sourdough loaf", "qty": 1, "aisle": "bakery" },
+          { "item": "peanut butter", "qty": 1, "unit": "jar", "aisle": "tins-jars" },
+          { "item": "bananas", "qty": 6, "aisle": "produce" } ] },
+        { "slot": "lunch", "recipe": "Roast veg bowl, lunch box", "leftoverOf": "bowls", "time": 2, "tags": ["vegan", "gluten-free"] },
+        { "id": "curry", "slot": "dinner", "recipe": "Coconut chickpea curry", "servings": 9, "time": 40, "tags": ["vegan", "gluten-free"], "ingredients": [
+          { "item": "chickpeas", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "coconut milk", "qty": 3, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "baby spinach", "qty": 200, "unit": "g", "aisle": "produce" },
+          { "item": "onions", "qty": 2, "aisle": "produce" },
+          { "item": "brown rice", "qty": 400, "unit": "g", "aisle": "dry-goods" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Chia pudding, third tub", "leftoverOf": "chia", "time": 2, "tags": ["vegan"] },
+        { "slot": "lunch", "recipe": "Chickpea salad wraps", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "tortilla wraps", "qty": 6, "aisle": "bakery" },
+          { "item": "chickpeas", "qty": 1, "unit": "tin", "aisle": "tins-jars" },
+          { "item": "cucumber", "qty": 2, "aisle": "produce" },
+          { "item": "tahini", "qty": 2, "unit": "tbsp", "aisle": "tins-jars" } ] },
+        { "slot": "dinner", "recipe": "Curry and rice", "leftoverOf": "curry", "time": 10, "tags": ["vegan", "gluten-free"] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Peanut butter banana toast", "time": 5, "tags": ["vegan"] },
+        { "slot": "lunch", "recipe": "Soup in a flask", "leftoverOf": "soup", "time": 2, "tags": ["vegan", "gluten-free"] },
+        { "id": "tacos", "slot": "dinner", "recipe": "Black bean tacos", "time": 20, "tags": ["vegan"], "ingredients": [
+          { "item": "black beans", "qty": 3, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "corn tortillas", "qty": 12, "aisle": "bakery" },
+          { "item": "avocados", "qty": 3, "aisle": "produce" },
+          { "item": "limes", "qty": 2, "aisle": "produce" },
+          { "item": "red cabbage", "qty": 1, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "breakfast", "recipe": "Porridge with berries", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "rolled oats", "qty": 300, "unit": "g", "aisle": "dry-goods" },
+          { "item": "frozen berries", "qty": 150, "unit": "g", "aisle": "frozen" },
+          { "item": "oat milk", "qty": 600, "unit": "ml", "aisle": "drinks" } ] },
+        { "slot": "lunch", "recipe": "Curry in a flask", "leftoverOf": "curry", "time": 5, "tags": ["vegan", "gluten-free"] },
+        { "slot": "dinner", "recipe": "Mushroom pasta night", "time": 25, "tags": ["vegan"], "ingredients": [
+          { "item": "penne", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "mushrooms", "qty": 500, "unit": "g", "aisle": "produce" },
+          { "item": "garlic", "qty": 4, "unit": "cloves", "aisle": "produce" },
+          { "item": "oat cream", "qty": 250, "unit": "ml", "aisle": "drinks" } ] }
+      ]
+    },
+    {
+      "note": "Rest day",
+      "meals": [
+        { "slot": "breakfast", "recipe": "Pancakes with maple syrup", "time": 25, "tags": ["vegan"], "ingredients": [
+          { "item": "plain flour", "qty": 250, "unit": "g", "aisle": "dry-goods" },
+          { "item": "oat milk", "qty": 500, "unit": "ml", "aisle": "drinks" },
+          { "item": "maple syrup", "qty": 1, "unit": "bottle", "aisle": "tins-jars" } ] },
+        { "slot": "lunch", "recipe": "Hummus plate with flatbreads", "time": 10, "tags": ["vegan"], "ingredients": [
+          { "item": "flatbreads", "qty": 6, "aisle": "bakery" },
+          { "item": "hummus", "qty": 300, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "cherry tomatoes", "qty": 300, "unit": "g", "aisle": "produce" } ] },
+        { "slot": "dinner", "recipe": "Tacos, round two", "leftoverOf": "tacos", "time": 15, "tags": ["vegan"] }
+      ]
+    }
+  ]
+}

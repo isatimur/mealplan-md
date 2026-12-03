@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-US" dir="ltr" data-fit="ok">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flat 4B budget week</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&amp;family=Space+Mono:wght@400;700&amp;family=Noto+Sans+Arabic:wght@400;700&amp;display=swap">
+<style>
+@page{margin:12mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d9d9d4;min-height:100vh;display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:36px 16px;font-family:system-ui,sans-serif}
+ul,ol{list-style:none}
+.sheet{position:relative;flex:none;width:var(--w);height:var(--h);overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--body);
+  font-size:calc(var(--k) * var(--scale, 1) * var(--base, 10pt));line-height:1.3;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.1),0 16px 40px rgba(0,0,0,.16)}
+[data-fit-body]{flex:1 1 auto;min-height:0;overflow:hidden}
+.preview{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
+.preview figcaption{font:500 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26282c}
+.preview figcaption span{color:#5f6368;font-weight:400}
+.tag{white-space:nowrap}
+
+/* Planner */
+.planner{--base:10.2pt;padding:calc(var(--k)*9mm) calc(var(--k)*10mm) calc(var(--k)*7.5mm);gap:calc(var(--k)*4.5mm)}
+.pl-head{flex:none;display:flex;justify-content:space-between;align-items:flex-end;gap:2em}
+.pl-kicker{font-family:var(--label);font-size:.95em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.45em}
+.pl-title{font-family:var(--head);font-size:2.9em;line-height:1;font-weight:var(--head-weight,700);letter-spacing:var(--head-track,0)}
+.pl-meta{display:flex;gap:1.6em;font-family:var(--label);font-size:.92em;color:var(--muted);padding-bottom:.35em}
+.pl-meta b{display:block;font-size:1.6em;line-height:1.05;color:var(--ink);font-family:var(--head);font-weight:var(--head-weight,700)}
+.pl-body{display:flex;flex-direction:column;gap:calc(var(--k)*3.5mm)}
+.pl-grid{flex:1 0 auto;display:grid;grid-template-columns:calc(var(--k)*25mm) repeat(var(--cols),minmax(0,1fr));grid-template-rows:auto repeat(var(--rows),minmax(min-content,1fr));gap:var(--gap)}
+.pl-day{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5em .3em;text-align:center;background:var(--day-bg,transparent);color:var(--day-ink,var(--ink));font-family:var(--label);border-radius:var(--radius)}
+.pl-day b{font-size:1.15em;letter-spacing:.06em;text-transform:uppercase}
+.pl-day span{font-size:.9em;opacity:.8}
+.pl-day em{font-style:normal;font-size:.8em;margin-top:.2em;letter-spacing:.02em}
+.pl-slot{display:flex;align-items:center;overflow-wrap:normal;font-family:var(--label);font-size:.84em;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-inline-end:.6em;line-height:1.15}
+.pl-cell{display:flex;flex-direction:column;gap:.5em;padding:.6em .7em;background:var(--cell);border:var(--cell-line);border-radius:var(--radius);min-width:0}
+.pl-meal{display:flex;flex-direction:column;gap:.18em}
+.pl-meal+.pl-meal{margin-top:.2em;padding-top:.5em;border-top:1px dashed var(--line)}
+.pl-name{font-family:var(--cell-head,var(--body));font-weight:700;font-size:1.12em;line-height:1.14}
+.pl-sub{font-size:.84em;color:var(--muted);line-height:1.25}
+.pl-left{font-size:.84em;font-style:italic;color:var(--muted)}
+.pl-extra{font-size:.84em;color:var(--accent);font-weight:600}
+.pl-empty{color:var(--line)}
+.pl-prep{flex:none;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.4em 1.2em;padding-top:calc(var(--k)*3mm);border-top:var(--prep-rule,1px solid var(--line))}
+.pl-prep h2{grid-column:1/-1;font-family:var(--label);font-size:.9em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.2em}
+.pl-prep section{min-width:0}
+.pl-prep h3{font-family:var(--head);font-size:1.05em;font-weight:var(--head-weight,700);margin-bottom:.25em}
+.pl-prep h3 span{font-family:var(--label);font-size:.82em;font-weight:400;color:var(--muted);margin-inline-start:.4em}
+.pl-prep li{font-size:.9em;line-height:1.25;padding-inline-start:.9em;position:relative;margin-top:.18em}
+.pl-prep li::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:.4em;height:.4em;border-radius:50%;background:var(--accent)}
+.pl-prep li i{font-style:normal;color:var(--muted)}
+.pl-foot{flex:none;display:flex;justify-content:space-between;gap:2em;font-family:var(--label);font-size:.86em;color:var(--muted);letter-spacing:.03em}
+
+/* Shopping list on paper */
+.listsheet{--base:9.4pt;padding:calc(var(--k)*10mm) calc(var(--k)*9.5mm) calc(var(--k)*8mm);gap:calc(var(--k)*4.5mm)}
+.sl-head{flex:none}
+.sl-kicker{font-family:var(--label);font-size:.88em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4em}
+.sl-title{font-family:var(--head);font-size:2.5em;line-height:1;font-weight:var(--head-weight,700);letter-spacing:var(--head-track,0)}
+.sl-sub{margin-top:.6em;font-family:var(--label);font-size:.88em;color:var(--muted)}
+.sl-cols{column-count:2;column-gap:calc(var(--k)*8mm);height:100%}
+.sl-aisle{break-inside:avoid;margin-bottom:1em}
+.sl-aisle h2{font-family:var(--label);font-size:.86em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-bottom:.3em;margin-bottom:.35em;border-bottom:var(--aisle-rule,1.5px solid var(--ink))}
+.sl-aisle li{display:flex;align-items:baseline;gap:.55em;padding:.22em 0;border-bottom:1px dotted var(--line);line-height:1.2}
+.sl-box{flex:none;width:.85em;height:.85em;border:1.4px solid var(--ink);border-radius:var(--box-radius,2px);transform:translateY(.1em)}
+.sl-qty{font-weight:700;white-space:nowrap}
+.sl-item{min-width:0}
+.sl-foot{flex:none;font-size:.9em;color:var(--muted);border-top:1px solid var(--line);padding-top:.7em}
+.sl-foot b{color:var(--ink)}
+
+/* Recipe card */
+.cardsheet{--base:10.2pt;padding:calc(var(--k)*10.5mm) calc(var(--k)*10mm) calc(var(--k)*8mm);gap:calc(var(--k)*5mm)}
+.rc-head{flex:none}
+.rc-kicker{font-family:var(--label);font-size:.88em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.5em}
+.rc-title{font-family:var(--head);font-size:2.25em;line-height:1.02;font-weight:var(--head-weight,700);letter-spacing:var(--head-track,0)}
+.rc-meta{display:flex;flex-wrap:wrap;gap:.35em 1.1em;margin-top:.8em;font-family:var(--label);font-size:.88em;color:var(--muted)}
+.rc-meta b{color:var(--ink)}
+.rc-body{display:flex;flex-direction:column;gap:1.1em}
+.rc-body h2{font-family:var(--label);font-size:.84em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.45em}
+.rc-ing li{display:flex;gap:.6em;padding:.24em 0;border-bottom:1px dotted var(--line);line-height:1.22}
+.rc-ing b{flex:none;min-width:4.2em;font-weight:700}
+.rc-ing i{font-style:normal;color:var(--muted)}
+.rc-method ol{counter-reset:s}
+.rc-method li{counter-increment:s;display:flex;gap:.7em;padding:.3em 0;line-height:1.32}
+.rc-method li::before{content:counter(s);flex:none;width:1.45em;height:1.45em;border-radius:50%;background:var(--accent);color:var(--accent-ink,#fff);font-family:var(--label);font-size:.82em;display:grid;place-items:center;margin-top:.1em}
+.rc-free{flex:1 1 auto;min-height:4em;display:flex;flex-direction:column}
+.rc-lines{flex:1;min-height:2em;background:repeating-linear-gradient(to bottom,transparent 0,transparent 1.9em,var(--line) 1.9em,var(--line) calc(1.9em + 1px))}
+.rc-note{font-size:.95em;line-height:1.35;padding:.6em .8em;background:var(--cell);border-radius:var(--radius);border:var(--cell-line)}
+.rc-note b{font-family:var(--label);font-size:.84em;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.15em}
+.rc-foot{flex:none;display:flex;justify-content:space-between;gap:1em;font-family:var(--label);font-size:.8em;color:var(--muted);border-top:1px solid var(--line);padding-top:.7em}
+
+/* Shopping list as a phone page */
+.phone-page{display:block;padding:0;background:var(--bg);min-height:100vh}
+.ph{max-width:34rem;margin:0 auto;padding:1.4rem 1rem 6rem;font-family:var(--body);color:var(--ink);font-size:17px;line-height:1.35}
+.ph-head{padding:.4rem 0 1rem}
+.ph-kicker{font-family:var(--label);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+.ph-title{font-family:var(--head);font-size:2.1rem;line-height:1.05;font-weight:var(--head-weight,700);letter-spacing:var(--head-track,0)}
+.ph-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.8rem;padding:.7rem 0;background:var(--bg);border-bottom:1px solid var(--line);font-family:var(--label);font-size:.9rem}
+.ph-track{flex:1;height:.5rem;border-radius:1rem;background:var(--line);overflow:hidden}
+.ph-track i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.ph-clear{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:2rem;padding:.3rem .8rem;cursor:pointer}
+.ph-clear:focus-visible,.ph-row input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.ph-aisle{margin-top:1.4rem}
+.ph-aisle h2{font-family:var(--label);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding-bottom:.35rem;border-bottom:var(--aisle-rule,1.5px solid var(--ink))}
+.ph-row{position:relative;display:flex;align-items:center;gap:.8rem;min-height:3rem;padding:.4rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ph-row input{position:absolute;opacity:0;width:1px;height:1px}
+.ph-row .sl-box{width:1.4rem;height:1.4rem;transform:none;border-width:2px;display:grid;place-items:center}
+.ph-row input:checked+.sl-box{background:var(--accent);border-color:var(--accent)}
+.ph-row input:checked+.sl-box::after{content:"";width:.35rem;height:.7rem;border:solid var(--accent-ink,#fff);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ph-row .ph-text{flex:1;min-width:0}
+.ph-row small{display:block;color:var(--muted);font-size:.78rem}
+.ph-row input:checked~.ph-text{opacity:.45;text-decoration:line-through}
+.ph-skip{margin-top:1.6rem;color:var(--muted);font-size:.9rem}
+
+@media print{
+  html,body{width:var(--page-w)}
+  body{background:none;padding:0;display:block;min-height:0}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .phone-page{min-height:0}.ph-bar{position:static}.ph-clear{display:none}
+}
+
+.theme-grid{--bg:#ffffff;--ink:#0b0b0b;--muted:#5d5d5d;--line:#bdbdbd;--accent:#0b0b0b;--cell:transparent;--cell-line:0;--radius:0;--gap:0;--head-weight:900;--head-track:-.035em;--accent-ink:#fff;
+  --head:"Archivo","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;--body:"Archivo","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;--label:"Space Mono","Noto Sans Arabic",ui-monospace,Menlo,monospace;--cell-head:"Archivo","Noto Sans Arabic",sans-serif;--day-bg:#0b0b0b;--day-ink:#fff;--aisle-rule:calc(var(--k)*.28mm) solid #0b0b0b;--prep-rule:calc(var(--k)*.28mm) solid #0b0b0b;--box-radius:0}
+.theme-grid .pl-title{font-size:3.7em;text-transform:uppercase;line-height:.92}
+.theme-grid .pl-kicker{display:inline-block;background:#d4ff2a;color:#0b0b0b;padding:.15em .55em;letter-spacing:.08em;font-weight:700}
+.theme-grid .pl-meta b{font-weight:900}
+.theme-grid .pl-grid{border-block-end:calc(var(--k)*.28mm) solid #0b0b0b;border-inline-end:calc(var(--k)*.28mm) solid #0b0b0b}
+.theme-grid .pl-grid>div{border-block-start:calc(var(--k)*.28mm) solid #0b0b0b;border-inline-start:calc(var(--k)*.28mm) solid #0b0b0b}
+.theme-grid .pl-grid>div:first-child{border:0}
+.theme-grid .pl-day{padding:.65em .3em}
+.theme-grid .pl-slot{padding:.6em;font-weight:700;color:#0b0b0b;background:#d4ff2a}
+.theme-grid .pl-cell{padding:.65em .75em}
+.theme-grid .pl-name{font-weight:600;font-size:1.1em}
+.theme-grid .pl-blank{background:repeating-linear-gradient(135deg,transparent 0,transparent .45em,rgba(0,0,0,.14) .45em,rgba(0,0,0,.14) calc(.45em + 1px))}
+.theme-grid .pl-meal+.pl-meal{border-top:1px solid #0b0b0b}
+.theme-grid .pl-extra{color:#0b0b0b;text-decoration:underline;text-decoration-color:#d4ff2a;text-decoration-thickness:.3em;text-underline-offset:-.12em}
+.theme-grid .pl-prep{padding-top:calc(var(--k)*3.2mm)}
+.theme-grid .pl-prep h3{text-transform:uppercase}
+.theme-grid .pl-prep li::before{border-radius:0}
+.theme-grid .sl-title,.theme-grid .rc-title,.theme-grid .ph-title{text-transform:uppercase;line-height:.95}
+.theme-grid .sl-kicker,.theme-grid .rc-kicker,.theme-grid .ph-kicker{display:inline-block;background:#d4ff2a;color:#0b0b0b;padding:.15em .55em;font-weight:700}
+.theme-grid .sl-aisle h2,.theme-grid .ph-aisle h2{background:#0b0b0b;color:#fff;padding:.4em .6em;border:0}
+.theme-grid .sl-aisle li,.theme-grid .rc-ing li{border-bottom:1px solid #0b0b0b}
+.theme-grid .rc-method li::before{border-radius:0}
+.theme-grid .rc-note{border-inline-start:calc(var(--k)*1.2mm) solid #d4ff2a;background:#f4f4f4}
+.theme-grid .rc-note b{color:#0b0b0b}
+.theme-grid .ph-bar .ph-track{border-radius:0}.theme-grid .ph-track i{background:#0b0b0b}
+.theme-grid .ph-row input:checked+.sl-box{background:#0b0b0b;border-color:#0b0b0b}
+.theme-grid .ph-clear{border-radius:0;font-family:var(--label)}
+
+</style>
+</head>
+<body class="phone-page theme-grid">
+<main class="ph theme-grid" data-key="Flat 4B budget week|2026-09-14">
+<header class="ph-head"><p class="ph-kicker">Week of Sep 14 – Sep 20</p><h1 class="ph-title">Shopping list</h1><p class="ph-kicker" style="margin:.5rem 0 0" dir="ltr">Flat 4B budget week</p></header>
+<div class="ph-bar"><span class="ph-count">0/29</span><span class="ph-track"><i></i></span><span>in the basket</span><button type="button" class="ph-clear">Clear ticks</button></div>
+<section class="ph-aisle"><h2>Fruit and veg</h2><label class="ph-row"><input type="checkbox" value="0"><span class="sl-box"></span><span class="ph-text"><b>3</b> <span dir="ltr">bananas</span><small>Mon</small></span></label><label class="ph-row"><input type="checkbox" value="1"><span class="sl-box"></span><span class="ph-text"><b>5</b> <span dir="ltr">bell peppers</span><small>Fri, Sat</small></span></label><label class="ph-row"><input type="checkbox" value="2"><span class="sl-box"></span><span class="ph-text"><b>2 heads</b> <span dir="ltr">broccoli</span><small>Wed</small></span></label><label class="ph-row"><input type="checkbox" value="3"><span class="sl-box"></span><span class="ph-text"><b>6 cloves</b> <span dir="ltr">garlic</span><small>Wed</small></span></label><label class="ph-row"><input type="checkbox" value="4"><span class="sl-box"></span><span class="ph-text"><b>1 bunch</b> <span dir="ltr">green onions</span><small>Mon</small></span></label><label class="ph-row"><input type="checkbox" value="5"><span class="sl-box"></span><span class="ph-text"><b>3</b> <span dir="ltr">red onions</span><small>Thu, Fri</small></span></label><label class="ph-row"><input type="checkbox" value="6"><span class="sl-box"></span><span class="ph-text"><b>2 lb</b> <span dir="ltr">russet potatoes</span><small>Sun</small></span></label><label class="ph-row"><input type="checkbox" value="7"><span class="sl-box"></span><span class="ph-text"><b>2 lb</b> <span dir="ltr">sweet potatoes</span><small>Thu</small></span></label><label class="ph-row"><input type="checkbox" value="8"><span class="sl-box"></span><span class="ph-text"><b>4</b> <span dir="ltr">yellow onions</span><small>Mon, Sat</small></span></label></section>
+<section class="ph-aisle"><h2>Bakery</h2><label class="ph-row"><input type="checkbox" value="9"><span class="sl-box"></span><span class="ph-text"><b>10</b> <span dir="ltr">flour tortillas</span><small>Tue, Wed</small></span></label><label class="ph-row"><input type="checkbox" value="10"><span class="sl-box"></span><span class="ph-text"><b>12 slices</b> <span dir="ltr">sandwich bread</span><small>Thu, Fri</small></span></label></section>
+<section class="ph-aisle"><h2>Meat and fish</h2><label class="ph-row"><input type="checkbox" value="11"><span class="sl-box"></span><span class="ph-text"><b>1 lb</b> <span dir="ltr">chicken sausages</span><small>Fri</small></span></label></section>
+<section class="ph-aisle"><h2>Dairy and eggs</h2><label class="ph-row"><input type="checkbox" value="12"><span class="sl-box"></span><span class="ph-text"><b>16</b> <span dir="ltr">eggs</span><small>Mon, Fri, Sat, Sun</small></span></label><label class="ph-row"><input type="checkbox" value="13"><span class="sl-box"></span><span class="ph-text"><b>10 oz</b> <span dir="ltr">hummus</span><small>Wed</small></span></label><label class="ph-row"><input type="checkbox" value="14"><span class="sl-box"></span><span class="ph-text"><b>3 cups</b> <span dir="ltr">milk</span><small>Mon, Sat</small></span></label><label class="ph-row"><input type="checkbox" value="15"><span class="sl-box"></span><span class="ph-text"><b>1 lb</b> <span dir="ltr">shredded cheese</span><small>Tue, Thu, Sun</small></span></label></section>
+<section class="ph-aisle"><h2>Frozen</h2><label class="ph-row"><input type="checkbox" value="16"><span class="sl-box"></span><span class="ph-text"><b>1 lb</b> <span dir="ltr">frozen peas and carrots</span><small>Mon</small></span></label></section>
+<section class="ph-aisle"><h2>Tins and jars</h2><label class="ph-row"><input type="checkbox" value="17"><span class="sl-box"></span><span class="ph-text"><b>2 cans</b> <span dir="ltr">black beans</span><small>Tue</small></span></label><label class="ph-row"><input type="checkbox" value="18"><span class="sl-box"></span><span class="ph-text"><b>2 cans</b> <span dir="ltr">canned tuna</span><small>Thu</small></span></label><label class="ph-row"><input type="checkbox" value="19"><span class="sl-box"></span><span class="ph-text"><b>3 cans</b> <span dir="ltr">chickpeas</span><small>Mon</small></span></label><label class="ph-row"><input type="checkbox" value="20"><span class="sl-box"></span><span class="ph-text"><b>1 can</b> <span dir="ltr">coconut milk</span><small>Mon</small></span></label><label class="ph-row"><input type="checkbox" value="21"><span class="sl-box"></span><span class="ph-text"><b>3 cans</b> <span dir="ltr">crushed tomatoes</span><small>Mon, Sat</small></span></label><label class="ph-row"><input type="checkbox" value="22"><span class="sl-box"></span><span class="ph-text"><b>3 cans</b> <span dir="ltr">kidney beans</span><small>Sat</small></span></label><label class="ph-row"><input type="checkbox" value="23"><span class="sl-box"></span><span class="ph-text"><b>1 jar</b> <span dir="ltr">salsa</span><small>Tue</small></span></label></section>
+<section class="ph-aisle"><h2>Rice, pasta and dry goods</h2><label class="ph-row"><input type="checkbox" value="24"><span class="sl-box"></span><span class="ph-text"><b>3½ cups</b> <span dir="ltr">long-grain rice</span><small>Mon, Thu</small></span></label><label class="ph-row"><input type="checkbox" value="25"><span class="sl-box"></span><span class="ph-text"><b>2 cups</b> <span dir="ltr">pancake mix</span><small>Sat</small></span></label><label class="ph-row"><input type="checkbox" value="26"><span class="sl-box"></span><span class="ph-text"><b>2 cups</b> <span dir="ltr">rolled oats</span><small>Mon</small></span></label><label class="ph-row"><input type="checkbox" value="27"><span class="sl-box"></span><span class="ph-text"><b>1 lb</b> <span dir="ltr">spaghetti</span><small>Wed</small></span></label></section>
+<section class="ph-aisle"><h2>Spices, oils and sauces</h2><label class="ph-row"><input type="checkbox" value="28"><span class="sl-box"></span><span class="ph-text"><b>3 tbsp</b> <span dir="ltr">curry powder</span><small>Mon</small></span></label></section>
+
+</main>
+<script>(function(){var root=document.querySelector('.ph');var key='mealplan-md:'+root.getAttribute('data-key');var boxes=[].slice.call(document.querySelectorAll('.ph-row input'));
+var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+function paint(){var n=boxes.filter(function(b){return b.checked}).length;document.querySelector('.ph-count').textContent=n+'/'+boxes.length;document.querySelector('.ph-track i').style.width=(boxes.length?100*n/boxes.length:0)+'%';}
+function save(){try{localStorage.setItem(key,JSON.stringify(boxes.filter(function(b){return b.checked}).map(function(b){return b.value})))}catch(e){}}
+boxes.forEach(function(b){b.checked=saved.indexOf(b.value)>-1;b.addEventListener('change',function(){save();paint()})});
+document.querySelector('.ph-clear').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});save();paint()});paint();})();</script>
+</body>
+</html>

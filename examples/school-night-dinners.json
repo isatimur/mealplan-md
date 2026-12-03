@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "School-night dinners",
+  "weekStart": "2026-04-13",
+  "household": 5,
+  "lang": "en-GB",
+  "theme": "bento",
+  "paper": "a4",
+  "list": "a5",
+  "pantry": ["olive oil", "salt", "black pepper", "soy sauce", "ketchup"],
+  "notes": "Packed lunches are nut-free: the school asks for it. Dinner is on the table by 18:30.",
+  "prepAhead": [
+    { "task": "Mix the meatballs and chill them", "day": 0, "minutes": 15, "for": ["meatballs"] },
+    { "task": "Slow-cook the chicken curry on low", "day": 3, "minutes": 15, "for": ["curry"] },
+    { "task": "Slow cooker works all day", "day": 3, "minutes": 240, "handsOff": true, "for": ["curry"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Cheese and cucumber pittas", "time": 10, "tags": ["vegetarian", "nut-free"], "ingredients": [
+          { "item": "pitta breads", "qty": 5, "aisle": "bakery" },
+          { "item": "cheddar", "qty": 150, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "cucumber", "qty": 1, "aisle": "produce" } ] },
+        { "id": "meatballs", "slot": "dinner", "recipe": "Turkey meatballs and spaghetti", "servings": 10, "time": 40, "tags": ["nut-free"],
+          "prep": "Roll twenty small balls. Freeze any you do not need.", "ingredients": [
+          { "item": "turkey mince", "qty": 800, "unit": "g", "aisle": "meat-fish" },
+          { "item": "spaghetti", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "passata", "qty": 1, "unit": "jar", "aisle": "tins-jars" },
+          { "item": "onions", "qty": 1, "aisle": "produce" },
+          { "item": "breadcrumbs", "qty": 60, "unit": "g", "aisle": "dry-goods" } ],
+          "method": ["Mix the mince, grated onion and breadcrumbs. Roll into small balls.", "Bake at 200 C for 18 minutes.", "Warm the passata, add the balls, and serve over the spaghetti."] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Meatball sub", "leftoverOf": "meatballs", "time": 5, "tags": ["nut-free"], "ingredients": [
+          { "item": "bread rolls", "qty": 5, "aisle": "bakery" } ] },
+        { "slot": "dinner", "recipe": "Vegetable noodle stir-fry", "time": 20, "tags": ["vegetarian", "nut-free"],
+          "nutrition": "The pack says 410 kcal a serving.", "ingredients": [
+          { "item": "egg noodles", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+          { "item": "stir-fry vegetables", "qty": 600, "unit": "g", "aisle": "produce" },
+          { "item": "carrots", "qty": 2, "aisle": "produce" },
+          { "item": "ginger", "qty": 1, "unit": "piece", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Ham and salad wraps", "time": 10, "tags": ["nut-free"], "ingredients": [
+          { "item": "tortilla wraps", "qty": 5, "aisle": "bakery" },
+          { "item": "sliced ham", "qty": 200, "unit": "g", "aisle": "meat-fish" },
+          { "item": "little gem lettuce", "qty": 2, "aisle": "produce" } ] },
+        { "slot": "dinner", "recipe": "Fish fingers, peas and wedges", "time": 30, "tags": ["nut-free"], "ingredients": [
+          { "item": "fish fingers", "qty": 20, "aisle": "frozen" },
+          { "item": "frozen peas", "qty": 400, "unit": "g", "aisle": "frozen" },
+          { "item": "potatoes", "qty": 1, "unit": "kg", "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Hummus and carrot-stick boxes", "time": 10, "tags": ["vegan", "nut-free"], "ingredients": [
+          { "item": "hummus", "qty": 300, "unit": "g", "aisle": "dairy-eggs" },
+          { "item": "carrots", "qty": 4, "aisle": "produce" },
+          { "item": "pitta breads", "qty": 5, "aisle": "bakery" } ] },
+        { "id": "curry", "slot": "dinner", "recipe": "Mild chicken curry with rice", "servings": 10, "time": 30, "tags": ["nut-free"], "ingredients": [
+          { "item": "chicken thighs", "qty": 800, "unit": "g", "aisle": "meat-fish" },
+          { "item": "coconut milk", "qty": 2, "unit": "tins", "aisle": "tins-jars" },
+          { "item": "mild curry paste", "qty": 1, "unit": "jar", "aisle": "tins-jars" },
+          { "item": "basmati rice", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "onions", "qty": 2, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Curry in a flask", "leftoverOf": "curry", "time": 5, "tags": ["nut-free"] },
+        { "slot": "dinner", "recipe": "Friday burgers", "time": 25, "tags": ["nut-free"], "ingredients": [
+          { "item": "beef mince", "qty": 600, "unit": "g", "aisle": "meat-fish" },
+          { "item": "burger buns", "qty": 5, "aisle": "bakery" },
+          { "item": "cheese slices", "qty": 5, "aisle": "dairy-eggs" },
+          { "item": "tomatoes", "qty": 2, "aisle": "produce" } ] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "mealplan-md",
+  "displayName": "Meal plan",
+  "version": "0.1.0",
+  "description": "Plan the week's meals with your agent, get a fridge planner and a shopping list sorted by aisle. One HTML file, print-ready, with themes. Install: /plugin marketplace add isatimur/mealplan-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/mealplan-md/",
+  "repository": "https://github.com/isatimur/mealplan-md",
+  "license": "MIT",
+  "keywords": ["print", "html", "pdf", "agent-skill", "claude-code", "claude-skill"]
+}

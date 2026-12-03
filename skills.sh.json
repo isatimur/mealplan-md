@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Meal plan",
+      "description": "Plan the week's meals with your agent, get a fridge planner and a shopping list sorted by aisle.",
+      "skills": ["mealplan-md"]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal plan · Plan the week's meals with your agent, get a fridge planner and a shopping list sorted by aisle.</title>
+<meta name="description" content="Plan the week's meals with your agent, get a fridge planner and a shopping list sorted by aisle. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/mealplan-md/">
+<meta name="theme-color" content="#0e2b21">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meal plan">
+<meta property="og:description" content="Plan the week's meals with your agent, get a fridge planner and a shopping list sorted by aisle.">
+<meta property="og:url" content="https://isatimur.github.io/mealplan-md/">
+<meta property="og:image" content="https://isatimur.github.io/mealplan-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Meal plan: a weekly fridge planner and a phone shopping list, both made by the mealplan-md skill.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&amp;family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..800,100,1;1,9..144,600..800,100,1&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top dark">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./"><img src="favicon.svg" width="32" height="32" alt="">mealplan-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#outputs">What you get</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/mealplan-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dark">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="chip">Meal plan · open-source agent skill</p>
+        <h1>Plan the week's meals with your agent, get a <em>fridge planner</em> and a shopping list sorted by aisle.</h1>
+        <p class="lede">Tell your agent who is eating and what you fancy. It writes one small file, adds up every ingredient for you, and hands back pages you can print, stick on the fridge or open in the shop.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/mealplan-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/mealplan-md</code></p>
+      </div>
+      <div class="hero-art">
+        <span class="magnet m1"></span><span class="magnet m2"></span>
+        <a href="examples/family-week-planner.html"><img class="plan" src="shots/planner-farmhouse.jpg" width="1686" height="1191" alt="A weekly fridge planner in the farmhouse theme: seven days across, breakfast, lunch and dinner down, and a yellow prep strip below"></a>
+        <img class="list" src="shots/list.jpg" width="840" height="1191" alt="The shopping list on an A5 page, grouped by aisle with tick boxes">
+        <img class="phone" src="shots/phone.jpg" width="780" height="1688" alt="The shopping list as a phone page with three items ticked and a progress bar">
+      </div>
+    </div>
+  </section>
+
+  <section id="outputs" aria-labelledby="outputs-title">
+    <div class="wrap">
+      <p class="kicker">One plan, three pages</p>
+      <h2 id="outputs-title">A planner for the fridge, a list for the shop, a card for the stove.</h2>
+      <p class="section-lede">All three come from the same plan file. Change a meal and every page changes with it.</p>
+      <div class="outputs">
+        <figure class="wide">
+          <div class="frame"><a href="examples/family-week-planner-family.html"><img src="shots/planner-family.jpg" width="1686" height="1191" loading="lazy" alt="The planner in the family theme: each day has its own colour, with leftovers and cook-extra notes in the cells"></a></div>
+          <figcaption><h3>Fridge planner</h3>Seven days across, meals down. Cook-extra and leftover links, dietary tags as plain words, and a batch-cook prep timeline. A4, US Letter or A3.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><a href="examples/family-week-list.html"><img src="shots/list.jpg" width="840" height="1191" loading="lazy" alt="The A5 shopping list: fruit and veg, bakery, meat and fish, dairy and more, each item with a tick box"></a></div>
+          <figcaption><h3>Shopping list</h3>Every ingredient merged, rounded up to a shop amount and sorted by aisle. Pantry items are skipped. A5 for the bag, or a phone page that remembers your ticks.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><a href="examples/family-week-cards.html"><img src="shots/card.jpg" width="842" height="1191" loading="lazy" alt="A recipe card for red lentil dal with ingredients, method and prep notes"></a></div>
+          <figcaption><h3>Recipe cards</h3>One card per cooked meal, with ingredients as written, the method, prep notes and any prep-ahead tasks. A5 or half letter.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three steps. You do the choosing.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Tell your agent</h3>
+          <p>How many people, which meals, what you avoid, what is already in the cupboard. The agent asks only for what is missing.</p>
+        </li>
+        <li>
+          <h3>Check the list</h3>
+          <p>The agent writes the plan, validates it and reads the merged shopping list back to you. You fix a quantity before you shop, not after.</p>
+        </li>
+        <li>
+          <h3>Print or tick off</h3>
+          <p>Pick a theme from three previews. Print the planner and the cards, and take the list to the shop on paper or on your phone.</p>
+        </li>
+      </ol>
+      <blockquote class="ask">“Plan our dinners for four. Two vegetarian nights, nothing with nuts, and a double batch on Monday.”</blockquote>
+    </div>
+  </section>
+
+  <section class="rules dark"aria-labelledby="rules-title">
+    <div class="wrap">
+      <p class="kicker">The list adds up the right way</p>
+      <h2 id="rules-title">Units add only when they can.</h2>
+      <p class="section-lede">Weight never turns into volume, because a cup of flour and a cup of honey weigh different amounts. The rules are in one table, and the tests check every line.</p>
+      <ul class="sums">
+        <li><span class="in">300 g + 0.5 kg</span><span class="out">800 g</span><span class="why">Same kind of unit: it adds.</span></li>
+        <li><span class="in">500 g oats + 2 cups oats</span><span class="out">500 g + 2 cups</span><span class="why">Weight and volume stay apart. Nothing is guessed.</span></li>
+        <li><span class="in">2 cloves + 1 clove</span><span class="out">3 cloves</span><span class="why">A named unit adds only to itself.</span></li>
+        <li><span class="in">123 g</span><span class="out">130 g</span><span class="why">Always rounded up to a sensible shop amount. You never shop short.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="kicker">Five themes</p>
+      <h2 id="themes-title">Each one has its own type, colour and layout.</h2>
+      <p class="section-lede">Every image is real output from the engine. Open one to see the page itself.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/family-week-planner-farmhouse.html"><img src="shots/planner-farmhouse.jpg" width="1686" height="1191" loading="lazy" alt="Farmhouse theme: sage paper, green serif headings and a red gingham band"></a>
+          <figcaption><b>farmhouse</b>Sage paper, gingham band, butter-yellow prep panel.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/family-week-planner-grid.html"><img src="shots/planner-grid.jpg" width="1686" height="1191" loading="lazy" alt="Grid theme: black hairlines, a heavy uppercase headline and lime labels"></a>
+          <figcaption><b>grid</b>Black hairlines, heavy headline, one lime highlight.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/family-week-planner-family.html"><img src="shots/planner-family.jpg" width="1686" height="1191" loading="lazy" alt="Family theme: a different colour for each day and a rainbow title"></a>
+          <figcaption><b>family</b>A colour for every day, round friendly type.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/family-week-planner-chalkboard.html"><img src="shots/planner-chalkboard.jpg" width="1686" height="1191" loading="lazy" alt="Chalkboard theme: a slate board in a wooden frame with chalk lettering"></a>
+          <figcaption><b>chalkboard</b>Slate, wooden frame, hand-lettered chalk.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/family-week-planner-bento.html"><img src="shots/planner-bento.jpg" width="1686" height="1191" loading="lazy" alt="Bento theme: rounded white and pastel tiles on a cool grey-blue board"></a>
+          <figcaption><b>bento</b>Rounded tiles, pastel days, navy pills.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="band" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="kicker">Six example weeks</p>
+      <h2 id="examples-title">Any language, any kitchen.</h2>
+      <p class="section-lede">English, Portuguese and Arabic labels are built in, and Arabic pages run right to left. The weeks are invented.</p>
+      <ul class="examples">
+        <li>
+          <a href="examples/family-week-planner.html"><img src="shots/ex-family-week.jpg" width="1686" height="1191" loading="lazy" alt="Planner for Spring week at home, an English family week in the farmhouse theme"></a>
+          <h3>Spring week at home</h3>
+          <p>English · farmhouse · A4 · double batches and leftovers</p>
+          <span class="links"><a href="examples/family-week-planner.html">Planner</a><a href="examples/family-week-list.html">List</a><a href="examples/family-week-cards.html">Cards</a></span>
+        </li>
+        <li>
+          <a href="examples/ramadan-iftar-planner.html"><img src="shots/ex-ramadan-iftar.jpg" width="1686" height="1191" loading="lazy" alt="Planner for an Arabic iftar and suhoor week, set right to left in the family theme"></a>
+          <h3 lang="ar" dir="rtl">أسبوع الإفطار والسحور</h3>
+          <p>Arabic, right to left · family · suhoor and iftar · phone list</p>
+          <span class="links"><a href="examples/ramadan-iftar-planner.html">Planner</a><a href="examples/ramadan-iftar-list.html">List</a><a href="examples/ramadan-iftar-cards.html">Cards</a></span>
+        </li>
+        <li>
+          <a href="examples/semana-portuguesa-planner.html"><img src="shots/ex-semana-portuguesa.jpg" width="2382" height="1685" loading="lazy" alt="Planner for a Portuguese week, lunch and dinner, on A3 in the farmhouse theme"></a>
+          <h3 lang="pt-PT">A nossa semana à mesa</h3>
+          <p>Portuguese · farmhouse · A3 · bacalhau and caldo verde</p>
+          <span class="links"><a href="examples/semana-portuguesa-planner.html">Planner</a><a href="examples/semana-portuguesa-list.html">List</a><a href="examples/semana-portuguesa-cards.html">Cards</a></span>
+        </li>
+        <li>
+          <a href="examples/student-flat-planner.html"><img src="shots/ex-student-flat.jpg" width="1584" height="1224" loading="lazy" alt="Planner for a two-person budget week in the grid theme on US Letter paper"></a>
+          <h3>Flat 4B budget week</h3>
+          <p>US units · Letter · grid · a Sunday cook feeds the week</p>
+          <span class="links"><a href="examples/student-flat-planner.html">Planner</a><a href="examples/student-flat-list.html">List</a><a href="examples/student-flat-cards.html">Cards</a></span>
+        </li>
+        <li>
+          <a href="examples/school-night-dinners-planner.html"><img src="shots/ex-school-night-dinners.jpg" width="1686" height="1191" loading="lazy" alt="Planner for school-night dinners and packed lunches in the bento theme"></a>
+          <h3>School-night dinners</h3>
+          <p>English · bento · nut-free packed lunches · a slow-cooker day</p>
+          <span class="links"><a href="examples/school-night-dinners-planner.html">Planner</a><a href="examples/school-night-dinners-list.html">List</a><a href="examples/school-night-dinners-cards.html">Cards</a></span>
+        </li>
+        <li>
+          <a href="examples/vegan-batch-cook-planner.html"><img src="shots/ex-vegan-batch-cook.jpg" width="1686" height="1191" loading="lazy" alt="Planner for a vegan batch-cook week with a Sunday prep timeline, in the chalkboard theme"></a>
+          <h3>Sunday cook, all week fed</h3>
+          <p>English · chalkboard · a six-task Sunday prep timeline</p>
+          <span class="links"><a href="examples/vegan-batch-cook-planner.html">Planner</a><a href="examples/vegan-batch-cook-list.html">List</a><a href="examples/vegan-batch-cook-cards.html">Cards</a></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="install-title">Pick the way you work.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/mealplan-md
+/plugin install mealplan-md@mealplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/mealplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/mealplan-md render plan.json --out-dir out</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. The engine prints only what you give it: no calorie counts and no health claims.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">mealplan-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/mealplan-md">Source on GitHub</a>.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

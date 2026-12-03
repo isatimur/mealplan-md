@@ -1,0 +1,115 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/mealplan-md/main/schema/mealplan-md.schema.json",
+  "title": "A nossa semana à mesa",
+  "weekStart": "2026-10-05",
+  "household": 3,
+  "lang": "pt-PT",
+  "theme": "farmhouse",
+  "paper": "a3",
+  "list": "a5",
+  "pantry": ["azeite", "sal", "pimenta", "louro", "vinagre"],
+  "notes": "Compras ao sábado de manhã na praça. O peixe fica para o dia em que se compra.",
+  "prepAhead": [
+    { "task": "Pôr o bacalhau de molho em água fria, trocando a água", "day": 0, "minutes": 10, "handsOff": true, "for": ["bacalhau"] },
+    { "task": "Fazer o caldo verde em dose a dobrar", "day": 1, "minutes": 40, "for": ["caldo"] },
+    { "task": "Cozer o grão e deixar arrefecer", "day": 4, "minutes": 20, "handsOff": true, "for": ["grao"] }
+  ],
+  "days": [
+    {
+      "meals": [
+        { "id": "bacalhau", "slot": "lunch", "recipe": "Bacalhau com natas", "servings": 6, "time": 60, "prep": "Faz-se a dobrar. O resto serve o almoço de terça.", "ingredients": [
+          { "item": "bacalhau desfiado", "qty": 600, "unit": "g", "aisle": "meat-fish" },
+          { "item": "batatas", "qty": 800, "unit": "g", "aisle": "produce" },
+          { "item": "cebolas", "qty": 2, "aisle": "produce" },
+          { "item": "natas", "qty": 2, "unit": "dl", "aisle": "dairy-eggs" },
+          { "item": "leite", "qty": 3, "unit": "dl", "aisle": "dairy-eggs" },
+          { "item": "queijo ralado", "qty": 100, "unit": "g", "aisle": "dairy-eggs" } ],
+          "method": ["Refogar a cebola em azeite e juntar o bacalhau.", "Fazer o molho com o leite e as natas.", "Misturar com as batatas aos cubos, cobrir com queijo e gratinar."] },
+        { "slot": "dinner", "recipe": "Omelete de espinafres com salada", "time": 20, "tags": ["vegetariano"], "ingredients": [
+          { "item": "ovos", "qty": 6, "aisle": "dairy-eggs" },
+          { "item": "espinafres", "qty": 300, "unit": "g", "aisle": "produce" },
+          { "item": "tomates", "qty": 3, "aisle": "produce" },
+          { "item": "alface", "qty": 1, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Sobras de bacalhau com natas", "leftoverOf": "bacalhau", "time": 10 },
+        { "id": "caldo", "slot": "dinner", "recipe": "Caldo verde com broa", "servings": 6, "time": 40, "ingredients": [
+          { "item": "couve galega", "qty": 400, "unit": "g", "aisle": "produce" },
+          { "item": "batatas", "qty": 600, "unit": "g", "aisle": "produce" },
+          { "item": "cebolas", "qty": 1, "aisle": "produce" },
+          { "item": "dentes de alho", "qty": 2, "aisle": "produce" },
+          { "item": "chouriço", "qty": 150, "unit": "g", "aisle": "meat-fish" },
+          { "item": "broa de milho", "qty": 1, "aisle": "bakery" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Arroz de tomate com ovo estrelado", "time": 30, "tags": ["vegetariano"], "ingredients": [
+          { "item": "arroz carolino", "qty": 300, "unit": "g", "aisle": "dry-goods" },
+          { "item": "tomates", "qty": 600, "unit": "g", "aisle": "produce" },
+          { "item": "cebolas", "qty": 1, "aisle": "produce" },
+          { "item": "dentes de alho", "qty": 2, "aisle": "produce" },
+          { "item": "ovos", "qty": 3, "aisle": "dairy-eggs" } ] },
+        { "slot": "dinner", "recipe": "Caldo verde, reaquecido", "leftoverOf": "caldo", "time": 10 }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Bifanas no pão", "time": 25, "ingredients": [
+          { "item": "lombo de porco", "qty": 500, "unit": "g", "aisle": "meat-fish" },
+          { "item": "pão de trigo", "qty": 6, "aisle": "bakery" },
+          { "item": "vinho branco", "qty": 2, "unit": "dl", "aisle": "drinks" },
+          { "item": "dentes de alho", "qty": 3, "aisle": "produce" },
+          { "item": "colorau", "qty": 1, "unit": "colher de sopa", "aisle": "spices-oils" } ] },
+        { "slot": "dinner", "recipe": "Sardinhas assadas com salada de pimentos", "time": 35, "ingredients": [
+          { "item": "sardinhas", "qty": 1, "unit": "kg", "aisle": "meat-fish" },
+          { "item": "pimentos assados", "qty": 1, "unit": "frasco", "aisle": "tins-jars" },
+          { "item": "batatas", "qty": 700, "unit": "g", "aisle": "produce" },
+          { "item": "limões", "qty": 2, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "id": "grao", "slot": "lunch", "recipe": "Grão com espinafres", "servings": 6, "time": 35, "tags": ["vegetariano"], "ingredients": [
+          { "item": "grão-de-bico", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+          { "item": "espinafres", "qty": 400, "unit": "g", "aisle": "produce" },
+          { "item": "cebolas", "qty": 1, "aisle": "produce" },
+          { "item": "ovos", "qty": 3, "aisle": "dairy-eggs" } ] },
+        { "slot": "dinner", "recipe": "Massa com atum e tomate", "time": 20, "ingredients": [
+          { "item": "esparguete", "qty": 400, "unit": "g", "aisle": "dry-goods" },
+          { "item": "atum em lata", "qty": 2, "unit": "latas", "aisle": "tins-jars" },
+          { "item": "tomate pelado", "qty": 1, "unit": "lata", "aisle": "tins-jars" },
+          { "item": "dentes de alho", "qty": 2, "aisle": "produce" } ] }
+      ]
+    },
+    {
+      "meals": [
+        { "slot": "lunch", "recipe": "Grão com espinafres, reaquecido", "leftoverOf": "grao", "time": 10, "tags": ["vegetariano"] },
+        { "slot": "dinner", "recipe": "Pizza caseira de sexta", "time": 30, "tags": ["vegetariano"], "ingredients": [
+          { "item": "farinha de trigo", "qty": 500, "unit": "g", "aisle": "dry-goods" },
+          { "item": "fermento de padeiro", "qty": 1, "unit": "saqueta", "aisle": "dry-goods" },
+          { "item": "tomate pelado", "qty": 1, "unit": "lata", "aisle": "tins-jars" },
+          { "item": "queijo mozarela", "qty": 250, "unit": "g", "aisle": "dairy-eggs" } ] }
+      ]
+    },
+    {
+      "note": "Dia de festa em família",
+      "meals": [
+        { "slot": "lunch", "recipe": "Cozido à portuguesa", "time": 120, "ingredients": [
+          { "item": "frango", "qty": 1.5, "unit": "kg", "aisle": "meat-fish" },
+          { "item": "chouriço", "qty": 150, "unit": "g", "aisle": "meat-fish" },
+          { "item": "batatas", "qty": 900, "unit": "g", "aisle": "produce" },
+          { "item": "cenouras", "qty": 500, "unit": "g", "aisle": "produce" },
+          { "item": "couve", "qty": 1, "aisle": "produce" },
+          { "item": "arroz carolino", "qty": 250, "unit": "g", "aisle": "dry-goods" } ] },
+        { "slot": "dinner", "recipe": "Sopa de legumes", "time": 30, "tags": ["vegetariano"], "ingredients": [
+          { "item": "cenouras", "qty": 300, "unit": "g", "aisle": "produce" },
+          { "item": "batatas", "qty": 300, "unit": "g", "aisle": "produce" },
+          { "item": "cebolas", "qty": 1, "aisle": "produce" },
+          { "item": "couve", "qty": 0.5, "aisle": "produce" } ] }
+      ]
+    }
+  ]
+}
